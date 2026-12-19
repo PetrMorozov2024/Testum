@@ -1,0 +1,107 @@
+/* Зимняя палитра использует тёмные нативные контролы. */
+:root[data-theme-preference='winter'] {
+  --ink: #edfaff;
+  --page: #091c33;
+  --surface: #102b46;
+  --subtle: #173a56;
+  --accent: #88edee;
+  --primary: #087589;
+  --primary-hover: #066379;
+  --border: #2b5069;
+  --muted: #b7d2e6;
+  --soft: #154958;
+  --focus: #a4f6ed;
+  --input-border: #48718c;
+  --input-bg: #0a2139;
+  --avatar-bg: #235472;
+  --avatar-ink: #cffafb;
+  --overlay: #09213ae8;
+  --backdrop: #021121bb;
+  --cover-glint: #e2ffff;
+  --powder:
+    radial-gradient(circle at 18px 37px, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 105px 19px, #defdff 1.5px, transparent 2px),
+    radial-gradient(circle at 56px 111px, #a0f4ff 1px, transparent 1.8px),
+    radial-gradient(circle at 173px 83px, #ecfbff 1px, transparent 1.6px);
+}
+:root[data-theme-preference='winter'] body::before,
+:root[data-theme-preference='winter'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+:root[data-theme-preference='winter'] body::before {
+  background:
+    linear-gradient(#091c3300 55%, #091c3366),
+    url('./winter-ridge.svg') bottom / 100% min(36vh, 30vw) no-repeat,
+    radial-gradient(ellipse 52% 43% at 86% 9%, #147c856e, transparent),
+    radial-gradient(ellipse 47% 65% at 3% 30%, #31529980, transparent),
+    var(--page);
+}
+:root[data-theme-preference='winter'] body::after {
+  inset: -160px -32px;
+  background: var(--powder);
+  background-size: 219px 157px;
+  opacity: 0.48;
+}
+:root[data-theme-preference='winter'] header {
+  background: #0a2139f2;
+}
+:root[data-theme-preference='winter'] .theme-button {
+  background: var(--soft);
+  color: var(--accent);
+}
+:root[data-theme-preference='winter'] .login {
+  box-shadow: 0 26px 70px #00132a66;
+}
+:root[data-theme-preference='winter'] .mosaic {
+  background: #144464 url('./winter-lodge.svg') center / cover no-repeat;
+}
+:root[data-theme-preference='winter'] .mosaic .cover {
+  display: none;
+}
+:root[data-theme-preference='winter'] .cover:not(img) {
+  background-image: var(--powder), linear-gradient(145deg, #b6fbff21, transparent 52%, #08275177);
+  background-size:
+    192px 135px,
+    192px 135px,
+    192px 135px,
+    192px 135px,
+    100% 100%;
+}
+:root[data-theme-preference='winter'] .card:hover {
+  box-shadow: 0 8px 26px #00132955;
+}
+:root[data-theme-preference='winter'] body:has(main[data-playing])::before,
+:root[data-theme-preference='winter'] body:has(main[data-playing])::after {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-preference='winter'] body::after {
+    animation: snowfall 4.5s ease-out;
+  }
+}
+@keyframes snowfall {
+  from {
+    transform: translate(-24px, -150px);
+    opacity: 0.86;
+  }
+}
+@media (max-width: 760px) {
+  :root[data-theme-preference='winter'] body::before {
+    background-size:
+      auto,
+      185% 22vh,
+      auto,
+      auto,
+      auto;
+  }
+  :root[data-theme-preference='winter'] .login::before {
+    content: '';
+    display: block;
+    height: clamp(95px, 17vh, 154px);
+    background: #144464 url('./winter-lodge.svg') center 70% / cover;
+  }
+}

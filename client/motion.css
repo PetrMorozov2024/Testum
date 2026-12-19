@@ -1,0 +1,114 @@
+/* В режиме уменьшенного движения остаётся мгновенная цветовая обратная связь. */
+.card:focus-within,
+.card:has(.more .pop) {
+  z-index: 2;
+}
+.card:focus-within {
+  border-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .options label,
+  .choices label,
+  .search,
+  input,
+  textarea,
+  select {
+    transition:
+      color 150ms,
+      background-color 150ms,
+      border-color 150ms,
+      box-shadow 180ms,
+      scale 140ms,
+      translate 180ms;
+  }
+  .card {
+    transition:
+      box-shadow 220ms,
+      border-color 200ms,
+      translate 220ms;
+  }
+  .card .cover svg,
+  .theme-button svg,
+  .logo img,
+  nav svg,
+  .telegram-shortcut svg,
+  .profile > svg,
+  .covers button {
+    transition:
+      rotate 280ms ease-out,
+      scale 260ms ease-out,
+      translate 220ms ease-out;
+  }
+  .profile[aria-expanded='true'] > svg {
+    rotate: 180deg;
+  }
+  .pop {
+    transform-origin: top right;
+    animation: unfold 165ms ease-out;
+  }
+  dialog[open] {
+    animation: appear 190ms ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: fade-in 170ms ease-out;
+  }
+  nav button[aria-current]::after {
+    animation: underline 200ms ease-out;
+  }
+  button:is(.primary, .secondary, .icon, .tabs button):enabled:active {
+    scale: 0.96;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    translate: 0 -3px;
+    box-shadow: 0 10px 24px #0416351c;
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+  .card:hover .cover svg {
+    scale: 1.055;
+    rotate: -2deg;
+  }
+  main:not([data-playing]) :is(.primary, .secondary):enabled:hover,
+  .login :is(.primary, .secondary):enabled:hover,
+  .covers button:hover,
+  nav button:hover svg {
+    translate: 0 -2px;
+  }
+  .primary:enabled:hover {
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  .theme-button:hover svg {
+    rotate: 30deg;
+  }
+  .logo:hover img {
+    rotate: -8deg;
+    scale: 1.06;
+  }
+  .telegram-shortcut:hover svg {
+    translate: 2px -2px;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes underline {
+  from {
+    scale: 0.35 1;
+  }
+}

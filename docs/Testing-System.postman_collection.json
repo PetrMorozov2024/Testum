@@ -1,0 +1,384 @@
+{
+  "info": {
+    "name": "Тестум · Проверка API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Для локального демо Тестума. Запустите всю коллекцию по порядку. Нужна хотя бы одна завершённая демо-попытка. Запросы не создают тесты или рассылки."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Режим локального демо",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/config",
+        "description": "Перед запуском проверьте, что baseUrl указывает на локальную учебную базу.",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const resultData = pm.response.json();",
+              "pm.test(\"Включено локальное демо\", () => pm.expect(resultData.demo).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Гостю нужен JWT",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quizzes",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Вход · teacher",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"teacher@example.test\",\"password\":\"Demo2026!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const responseBodyJson = pm.response.json();",
+              "pm.test(\"Роль и JWT\", () => {pm.expect(responseBodyJson.user.role).to.eql(\"teacher\"); pm.expect(responseBodyJson.token).to.be.a(\"string\");}); pm.collectionVariables.set(\"teacher\", responseBodyJson.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Вход · student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"student@example.test\",\"password\":\"Demo2026!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const responseBodyJson = pm.response.json();",
+              "pm.test(\"Роль и JWT\", () => {pm.expect(responseBodyJson.user.role).to.eql(\"student\"); pm.expect(responseBodyJson.token).to.be.a(\"string\");}); pm.collectionVariables.set(\"student\", responseBodyJson.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Банк вопросов преподавателя",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/questions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{teacher}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const responseBodyJson = pm.response.json();",
+              "pm.test(\"Проверка формата каждого типа вопроса\", () => {",
+              "  pm.expect(responseBodyJson).to.be.a('array').that.is.not.empty;",
+              "  responseBodyJson.forEach(q => {",
+              "    pm.expect(q.kind).to.be.oneOf(['single', 'multiple', 'text']);",
+              "    if (q.kind === 'text') {",
+              "      pm.expect(q.options).to.eql([]);",
+              "      pm.expect(q).not.to.have.property('acceptedAnswers');",
+              "    } else {",
+              "      pm.expect(q.options.length).within(2, 20);",
+              "      if (q.kind === 'multiple') pm.expect(q.correctChoices.length).within(2, q.options.length);",
+              "      else pm.expect(q.correct).within(0, q.options.length - 1);",
+              "    }",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Банк недоступен студенту",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/questions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Доступные тесты",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quizzes",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const responseBodyJson = pm.response.json();",
+              "pm.test(\"Только опубликованные, без ключей\", () => {pm.expect(responseBodyJson.length).above(0); responseBodyJson.forEach(q=>{pm.expect(q.published).to.eql(true);pm.expect(q).not.to.have.property(\"questionIds\");});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Журнал попыток",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/attempts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{teacher}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const responseBodyJson = pm.response.json();",
+              "pm.test(\"Балл не превышает число вопросов\", () => responseBodyJson.forEach(a => {pm.expect(a).not.to.have.property(\"snapshot\"); pm.expect(a.gradedTotal).within(0,a.total); if(a.pendingReview)pm.expect(a.score).to.eql(null); else if(a.finishedAt)pm.expect(a.score).within(0,a.gradedTotal);}));",
+              "pm.collectionVariables.unset(\"attemptId\");",
+              "const attempt = responseBodyJson.find(a => a.finishedAt && !a.pendingReview);",
+              "pm.test(\"Есть завершённая попытка для разбора\", () => pm.expect(attempt).to.exist);",
+              "if (attempt) {",
+              "  pm.collectionVariables.set(\"attemptId\", attempt.id);",
+              "  pm.collectionVariables.set(\"expectedScore\", attempt.score);",
+              "  pm.collectionVariables.set(\"expectedSkipped\", attempt.unanswered);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Разбор завершённой попытки",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/attempts/{{attemptId}}/review",
+        "description": "Журнал в предыдущем запросе выбирает завершённую попытку владельца теста.",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{teacher}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const resultData = pm.response.json();",
+              "pm.test(\"Баллы и пропуски совпадают с журналом\", () => {",
+              "  pm.expect(resultData.id).to.eql(Number(pm.collectionVariables.get('attemptId')));",
+              "  pm.expect(resultData.questions).to.be.a('array').that.is.not.empty;",
+              "  resultData.questions.filter(q => q.kind === 'text').forEach(q => resultData.manualReview ? pm.expect(q.isCorrect).to.be.a('boolean') : pm.expect(q.isCorrect).to.eql(null));",
+              "  pm.expect(resultData.questions.filter(q => q.isCorrect).length).to.eql(Number(pm.collectionVariables.get('expectedScore')));",
+              "  pm.expect(resultData.questions.filter(q => (resultData.manualReview || q.kind !== 'text') && q.choice === null).length).to.eql(Number(pm.collectionVariables.get('expectedSkipped')));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Список студентов",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students",
+        "description": "Данные кабинета преподавателя. Пустой список допустим.",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{teacher}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const resultData = pm.response.json();",
+              "pm.test(\"Получен список\", () => {pm.expect(resultData).to.be.an('array'); resultData.forEach(s => pm.expect(s).to.include.keys('id','name','email'));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Учебные группы",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/groups",
+        "description": "Данные кабинета преподавателя. Пустой список допустим.",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{teacher}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const resultData = pm.response.json();",
+              "pm.test(\"Получен список\", () => pm.expect(resultData).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Журнал отправок",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications",
+        "description": "Данные кабинета преподавателя. Пустой список допустим.",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{teacher}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const resultData = pm.response.json();",
+              "pm.test(\"Получен список\", () => pm.expect(resultData).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Статус привязки Telegram",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/telegram",
+        "description": "Только чтение статуса. Временные переменные коллекции очищаются после проверки.",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const resultData = pm.response.json();",
+              "pm.test(\"Статус доступен без подключения бота\", () => {",
+              "  pm.expect(resultData.enabled).to.be.a('boolean');",
+              "  pm.expect(resultData.linked).to.be.a('boolean');",
+              "});",
+              "['student','teacher','attemptId','expectedScore','expectedSkipped'].forEach(k => pm.collectionVariables.unset(k));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

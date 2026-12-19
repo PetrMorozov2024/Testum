@@ -1,0 +1,58 @@
+{
+  "name": "testing-system",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node dist/server/hosted.js",
+    "db:init": "node dist/server/init-db.js",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "ts-node --project server/tsconfig.json server/main.ts",
+    "dev:web": "vite --config client/vite.config.ts",
+    "build": "tsc -p server && tsc -p client && vite build --config client/vite.config.ts",
+    "typecheck": "tsc -p server --noEmit && tsc -p client",
+    "lint": "eslint server client scripts",
+    "dump": "node scripts/dump.mjs",
+    "telegram:setup": "pwsh.exe -NoProfile -File scripts/telegram-setup.ps1"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5",
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/jwt": "^11",
+    "@nestjs/platform-express": "^11",
+    "@nestjs/swagger": "^11",
+    "@nestjs/typeorm": "^11",
+    "bcryptjs": "^3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "dotenv": "^17",
+    "express": "^5.2.1",
+    "lucide-react": "^0.577.0",
+    "pg": "^8",
+    "react": "^19",
+    "react-dom": "^19",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7",
+    "sharp": "^0.34.5",
+    "typeorm": "^0.3.28"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@types/express": "^5",
+    "@types/multer": "^2",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "embedded-postgres": "17.12.0-beta.19",
+    "eslint": "^9",
+    "prettier": "^3",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vite": "^7"
+  }
+}

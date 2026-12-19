@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      html[data-theme='dark'] {
+        background-color: #11131e;
+      }
+      html[data-theme-preference='winter'] {
+        background-color: #091c33;
+      }
+    </style>
+    <script>
+      // Применяем настройку до загрузки React и стилей, чтобы не мигал светлый фон.
+      (() => {
+        let preference = 'system';
+        try {
+          const stored = localStorage.getItem('testum.theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'winter') preference = stored;
+        } catch {
+          // Браузер может запрещать локальное хранилище.
+        }
+        const root = document.documentElement;
+        const dark =
+          preference === 'dark' ||
+          preference === 'winter' ||
+          (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.themePreference = preference;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.style.colorScheme = root.dataset.theme;
+      })();
+    </script>
+    <title>Тестум · Система тестирования</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

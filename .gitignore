@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.local/
+coverage/
+*.log
+*.tsbuildinfo
+.idea/
+.vscode/
+.DS_Store
+
+.env.*
+!.env.example
+*.dpapi

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 340" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#5087af"/><stop offset="1" stop-color="#12385a"/>
+    </linearGradient>
+    <g id="tree">
+      <path d="M-3 0v-15h-31l17-28h-9l16-25h-8L0-108l18 40h-8l16 25h-9l17 28H3V0" fill="#081e36"/>
+      <path d="M0-108l16 35L0-82l-16 9zM-12-63l12-9 13 9 10 15L0-59l-23 11zM-17-40l17-9 17 9 12 18L0-34l-29 12z" fill="#5287ac"/>
+    </g>
+    <g id="grove">
+      <use href="#tree" transform="translate(0 303) scale(2.4)"/>
+      <use href="#tree" transform="translate(74 314) scale(1.46)"/>
+      <use href="#tree" transform="translate(118 314) scale(.93)"/>
+      <use href="#tree" transform="translate(155 332) scale(1.36)"/>
+      <use href="#tree" transform="translate(207 344) scale(1.03)"/>
+      <use href="#tree" transform="translate(242 339) scale(.75)"/>
+    </g>
+  </defs>
+  <path d="M0 128l95-80 176 129 90-64 109 57L615 91l202 81 287-68 100 44 112-110 124 68v234H0z" fill="url(#ridge)"/>
+  <path d="M0 128l95-80 112 82-90-41 4 22-29-33-36 32 6-16zM1204 148l112-110 124 68-86-27 4 22-43-42-9 27-9-5z" fill="#97ccdf"/>
+  <path d="M0 179q288-63 487 27t475-7q259-100 478-28v169H0" fill="#153e5e"/>
+  <path d="M0 206q275 109 724 31t716-11v114H0" fill="#0d2946"/>
+  <use href="#grove"/><use href="#grove" transform="translate(1440) scale(-1 1)"/>
+  <path d="M0 282q180 35 314 58H0m1440-47q-165 15-283 47h283" fill="#2f5978"/>
+</svg>
