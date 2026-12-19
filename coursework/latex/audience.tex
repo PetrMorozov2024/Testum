@@ -1,0 +1,140 @@
+\begingroup\setlength{\unitlength}{1mm}\sffamily\fontsize{10}{11}\selectfont\linethickness{0.5pt}
+\begin{picture}(172,169)
+\put(0,154){\color{black!65}\framebox(52,15){}}
+\put(0,161){\color{black!65}\line(1,0){52}}
+\put(0,161){\makebox(52,8){\bfseries users}}
+\put(1.6,155){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(1.5,155){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(120,154){\color{black!65}\framebox(52,15){}}
+\put(120,161){\color{black!65}\line(1,0){52}}
+\put(120,161){\makebox(52,8){\bfseries quizzes}}
+\put(121.6,155){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(121.5,155){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(60,144){\color{black!65}\framebox(52,25){}}
+\put(60,161){\color{black!65}\line(1,0){52}}
+\put(60,161){\makebox(52,8){\bfseries study\_groups}}
+\put(61.6,155){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(61.5,155){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(61.6,150){\makebox(49,5)[l]{\textbf{FK} ownerId}}
+\put(61.5,150){\makebox(49,5)[r]{\color{black!70}int}}
+\put(61.6,145){\makebox(49,5)[l]{name}}
+\put(61.5,145){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(0,110){\color{black!65}\framebox(52,25){}}
+\put(0,127){\color{black!65}\line(1,0){52}}
+\put(0,127){\makebox(52,8){\bfseries group\_members}}
+\put(1.6,121){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(1.5,121){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(1.6,116){\makebox(49,5)[l]{\textbf{FK} groupId}}
+\put(1.5,116){\makebox(49,5)[r]{\color{black!70}int}}
+\put(1.6,111){\makebox(49,5)[l]{\textbf{FK} studentId}}
+\put(1.5,111){\makebox(49,5)[r]{\color{black!70}int}}
+\put(120,110){\color{black!65}\framebox(52,25){}}
+\put(120,127){\color{black!65}\line(1,0){52}}
+\put(120,127){\makebox(52,8){\bfseries quiz\_groups}}
+\put(121.6,121){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(121.5,121){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(121.6,116){\makebox(49,5)[l]{\textbf{FK} quizId}}
+\put(121.5,116){\makebox(49,5)[r]{\color{black!70}int}}
+\put(121.6,111){\makebox(49,5)[l]{\textbf{FK} groupId}}
+\put(121.5,111){\makebox(49,5)[r]{\color{black!70}int}}
+\put(60,102){\color{black!65}\framebox(52,25){}}
+\put(60,119){\color{black!65}\line(1,0){52}}
+\put(60,119){\makebox(52,8){\bfseries quiz\_students}}
+\put(61.6,113){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(61.5,113){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(61.6,108){\makebox(49,5)[l]{\textbf{FK} quizId}}
+\put(61.5,108){\makebox(49,5)[r]{\color{black!70}int}}
+\put(61.6,103){\makebox(49,5)[l]{\textbf{FK} studentId}}
+\put(61.5,103){\makebox(49,5)[r]{\color{black!70}int}}
+\put(60,4){\color{black!65}\framebox(52,75){}}
+\put(60,71){\color{black!65}\line(1,0){52}}
+\put(60,71){\makebox(52,8){\bfseries notifications}}
+\put(61.6,65){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(61.5,65){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(61.6,60){\makebox(49,5)[l]{\textbf{FK} quizId}}
+\put(61.5,60){\makebox(49,5)[r]{\color{black!70}int}}
+\put(61.6,55){\makebox(49,5)[l]{\textbf{FK} studentId}}
+\put(61.5,55){\makebox(49,5)[r]{\color{black!70}int}}
+\put(61.6,50){\makebox(49,5)[l]{title}}
+\put(61.5,50){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(61.6,45){\makebox(49,5)[l]{groups}}
+\put(61.5,45){\makebox(49,5)[r]{\color{black!70}jsonb}}
+\put(61.6,40){\makebox(49,5)[l]{status}}
+\put(61.5,40){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(61.6,35){\makebox(49,5)[l]{createdAt}}
+\put(61.5,35){\makebox(49,5)[r]{\color{black!70}timestamptz}}
+\put(61.6,30){\makebox(49,5)[l]{sentAt}}
+\put(61.5,30){\makebox(49,5)[r]{\color{black!70}timestamptz}}
+\put(61.6,25){\makebox(49,5)[l]{tries}}
+\put(61.5,25){\makebox(49,5)[r]{\color{black!70}int}}
+\put(61.6,20){\makebox(49,5)[l]{nextTry}}
+\put(61.5,20){\makebox(49,5)[r]{\color{black!70}timestamptz}}
+\put(61.6,15){\makebox(49,5)[l]{messageId}}
+\put(61.5,15){\makebox(49,5)[r]{\color{black!70}int}}
+\put(61.6,10){\makebox(49,5)[l]{needsEdit}}
+\put(61.5,10){\makebox(49,5)[r]{\color{black!70}boolean}}
+\put(61.6,5){\makebox(49,5)[l]{revoked}}
+\put(61.5,5){\makebox(49,5)[r]{\color{black!70}boolean}}
+\put(0,17){\color{black!65}\framebox(52,70){}}
+\put(0,79){\color{black!65}\line(1,0){52}}
+\put(0,79){\makebox(52,8){\bfseries telegram\_links}}
+\put(1.6,73){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(1.5,73){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(1.6,68){\makebox(49,5)[l]{\textbf{FK} userId}}
+\put(1.5,68){\makebox(49,5)[r]{\color{black!70}int}}
+\put(1.6,63){\makebox(49,5)[l]{chatId}}
+\put(1.5,63){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(1.6,58){\makebox(49,5)[l]{account}}
+\put(1.5,58){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(1.6,53){\makebox(49,5)[l]{tokenHash}}
+\put(1.5,53){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(1.6,48){\makebox(49,5)[l]{expiresAt}}
+\put(1.5,48){\makebox(49,5)[r]{\color{black!70}timestamptz}}
+\put(1.6,43){\makebox(49,5)[l]{pendingId}}
+\put(1.5,43){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(1.6,38){\makebox(49,5)[l]{pendingChat}}
+\put(1.5,38){\makebox(49,5)[r]{\color{black!70}varchar}}
+\put(1.6,33){\makebox(49,5)[l]{draft}}
+\put(1.5,33){\makebox(49,5)[r]{\color{black!70}jsonb}}
+\put(1.6,28){\makebox(49,5)[l]{activeMessage}}
+\put(1.5,28){\makebox(49,5)[r]{\color{black!70}int}}
+\put(1.6,23){\makebox(49,5)[l]{view}}
+\put(1.5,23){\makebox(49,5)[r]{\color{black!70}jsonb}}
+\put(1.6,18){\makebox(49,5)[l]{refreshUntil}}
+\put(1.5,18){\makebox(49,5)[r]{\color{black!70}timestamptz}}
+\put(120,32){\color{black!65}\framebox(52,25){}}
+\put(120,49){\color{black!65}\line(1,0){52}}
+\put(120,49){\makebox(52,8){\bfseries telegram\_cursor}}
+\put(121.6,43){\makebox(49,5)[l]{\textbf{PK} id}}
+\put(121.5,43){\makebox(49,5)[r]{\color{black!70}serial}}
+\put(121.6,38){\makebox(49,5)[l]{offset}}
+\put(121.5,38){\makebox(49,5)[r]{\color{black!70}int}}
+\put(121.6,33){\makebox(49,5)[l]{updatedAt}}
+\put(121.5,33){\makebox(49,5)[r]{\color{black!70}timestamptz}}
+\put(60,157){\vector(-1,0){8}}
+\put(52,119){\line(1,0){3}}
+\put(55,119){\line(0,1){31}}
+\put(55,150){\vector(1,0){5}}
+\put(24,135){\vector(0,1){19}}
+\put(120,114){\line(-1,0){3}}
+\put(117,114){\line(0,1){36}}
+\put(117,150){\vector(-1,0){5}}
+\put(145,135){\vector(0,1){19}}
+\put(112,108){\line(1,0){62}}
+\put(174,108){\circle*{1.2}}
+\put(60,106){\line(-1,0){3}}
+\put(57,106){\circle*{1.2}}
+\put(57,106){\line(0,1){33}}
+\put(57,139){\line(-1,0){1.3}}
+\put(54.3,139){\line(-1,0){12.3}}
+\put(42,139){\vector(0,1){15}}
+\put(112,63){\line(1,0){62}}
+\put(174,63){\line(0,1){99}}
+\put(174,162){\vector(-1,0){2}}
+\put(60,58){\line(-1,0){3}}
+\put(57,58){\line(0,1){48}}
+\put(16,87){\line(0,1){9}}
+\put(16,96){\line(-1,0){18}}
+\put(-2,96){\line(0,1){64}}
+\put(-2,160){\vector(1,0){2}}
+\end{picture}\endgroup

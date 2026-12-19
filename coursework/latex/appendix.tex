@@ -1,0 +1,33 @@
+\addappendix{Сохранение ответа и завершение попытки}
+\label{app:attempt}
+
+В листинге~\ref{lst:access} показано, как метод \code{Attempts.access} в одной транзакции проверяет срок, сохраняет ответ и завершает работу.
+
+\begin{lstlisting}[caption={Обработка запроса в транзакции TypeORM},label=lst:access]
+const a = await m.createQueryBuilder(Attempt, 'a')
+  .addSelect('a.snapshot')
+  .where({ id, studentId })
+  .setLock('pessimistic_write')
+  .getOne();
+if (!a) throw new NotFoundException('Попытка не найдена');
+const now = new Date();
+const expired = now >= a.deadline;
+if (!a.finishedAt && !expired && action && action !== 'finish') {
+  const q = a.snapshot.find((q) => q.id === action.questionId);
+  if (!q) throw new BadRequestException('Проверьте выбранный вопрос');
+  const choice = validateChoice(q, action.choice);
+  const key = { attemptId: id, questionId: q.id };
+  if (choice === null) await m.delete(Answer, key);
+  else {
+    const value = typeof choice === 'number'
+      ? { choice, response: null }
+      : { choice: 0, response: choice };
+    await m.upsert(Answer, { ...key, ...value },
+      ['attemptId', 'questionId']);
+  }
+}
+const choices = await savedChoices(m, id);
+if (!a.finishedAt && (expired || action === 'finish')) {
+  await finish(m, a, choices, now);
+}
+\end{lstlisting}
