@@ -2,7 +2,8 @@ import 'reflect-metadata';
 import 'dotenv/config';
 import { Mail } from './mail';
 import { Verification } from './verification';
-import { relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { static as serveStatic, type NextFunction, type Request, type Response } from 'express';
 import { BadRequestException, Module, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -68,6 +69,7 @@ export async function start(port = 3000, site?: { host: string; client: string }
     logger: ['error', 'warn'],
   });
   app.setGlobalPrefix('api');
+  const notFound = site && readFileSync(join(site.client, '404.html'), 'utf8');
   const files =
     site &&
     serveStatic(site.client, {
@@ -88,8 +90,17 @@ export async function start(port = 3000, site?: { host: string; client: string }
       res.setHeader('Cache-Control', 'private, no-store');
       return next();
     }
-    if (files) return files(req, res, next);
-    next();
+    if (!files) return next();
+    files(req, res, (error) => {
+      if (
+        error ||
+        !['GET', 'HEAD'].includes(req.method) ||
+        !req.accepts('html') ||
+        req.path.startsWith('/assets/')
+      )
+        return next(error);
+      res.status(404).set('Cache-Control', 'no-store').type('html').send(notFound);
+    });
   });
   if (site) {
     app.disable('x-powered-by');

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · Страница не найдена · Тестум</title>
+    <link rel="icon" href="/mark.svg" />
+    <script>
+      // Страница должна открываться и при недоступности основной сборки.
+      let theme;
+      try {
+        theme = localStorage.getItem('testum.theme');
+      } catch {}
+      document.documentElement.dataset.theme =
+        theme === 'winter' || theme === 'light' || theme === 'dark'
+          ? theme
+          : matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+    </script>
+    <style>
+      :root {
+        --page: #f7f8fc;
+        --ink: #1c2033;
+        --muted: #656c82;
+        --accent: #6246eb;
+        --button: #6146e8;
+        --paper: #fff;
+        --line: #d6cffb;
+        --glow: #e8e4ff;
+        --check: #079481;
+        font-family: system-ui, sans-serif;
+      }
+      :root[data-theme='dark'] {
+        --page: #11131e;
+        --ink: #f1f2fa;
+        --muted: #b6bdd5;
+        --accent: #b49fff;
+        --paper: #24293d;
+        --line: #534879;
+        --glow: #272142;
+        --check: #77e4b7;
+      }
+      :root[data-theme='winter'] {
+        --page: #091c33;
+        --ink: #edfaff;
+        --muted: #b7d2e6;
+        --accent: #88edee;
+        --button: #087589;
+        --paper: #102b46;
+        --line: #30607a;
+        --glow: #113d55;
+        --check: #75e7b6;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+        background: radial-gradient(ellipse at 50% 40%, var(--glow), transparent 55%), var(--page);
+      }
+      main {
+        padding: 32px 20px;
+        text-align: center;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+      .logo {
+        color: inherit;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .art {
+        display: block;
+        width: min(460px, 85vw);
+        margin: 28px auto 10px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 5vw, 36px);
+        letter-spacing: -0.035em;
+      }
+      p {
+        max-width: 375px;
+        margin: 12px auto 28px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .home {
+        color: white;
+        font-weight: 650;
+        background: var(--button);
+        padding: 13px 22px;
+        border-radius: 12px;
+      }
+      .home:hover {
+        filter: brightness(1.12);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="logo" href="/" aria-label="Тестум — на главную">
+        <img src="/mark.svg" width="36" height="36" alt="" />Тестум
+      </a>
+      <svg class="art" viewBox="0 0 460 196" role="img" aria-label="Ошибка 404">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="var(--accent)" stroke-width="23">
+            <path d="M101 43 48 120H141M121 84V153M367 43 314 120H407M387 84V153" />
+          </g>
+          <g transform="rotate(-9 229 94)">
+            <rect
+              x="183"
+              y="20"
+              width="98"
+              height="141"
+              rx="14"
+              fill="var(--paper)"
+              stroke="var(--line)"
+              stroke-width="3"
+            />
+            <path d="M202 43h48M202 124h55M202 139h32" stroke="var(--line)" stroke-width="6" />
+          </g>
+          <path d="m268 129 32 40" stroke="var(--ink)" stroke-width="17" />
+          <circle
+            cx="229"
+            cy="90"
+            r="55"
+            fill="var(--paper)"
+            stroke="var(--ink)"
+            stroke-width="11"
+          />
+          <path d="m204 90 17 17 32-35" stroke="var(--check)" stroke-width="11" />
+          <path
+            d="M34 41v18m-9-9h18M421 143v16m-8-8h16M308 21v10m-5-5h10"
+            stroke="var(--check)"
+            stroke-width="4"
+          />
+          <path
+            d="M159 24v10m-5-5h10M69 157v12m-6-6h12M411 61v14m-7-7h14"
+            stroke="var(--accent)"
+            stroke-width="3"
+          />
+        </g>
+      </svg>
+      <h1>Страница не найдена</h1>
+      <p>Проверьте адрес или вернитесь на главную страницу Тестума.</p>
+      <a class="home" href="/">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M17 10H3m6-6-6 6 6 6" />
+        </svg>
+        На главную
+      </a>
+    </main>
+  </body>
+</html>

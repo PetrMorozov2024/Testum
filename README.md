@@ -64,11 +64,14 @@ npm run dev
 npm run typecheck
 npm run lint
 npm run build
+node --test scripts/not-found.test.mjs
 ```
 
 Команда `npm run dump` пересоздаёт [учебный дамп](docs/demo.sql) в изолированной базе на порту 55434 и проверяет восстановление.
 
 ## Развёртывание
+
+При переходе на неизвестную страницу сервер возвращает HTTP 404 с кнопкой «На главную». Страница находится в `client/public/404.html` и работает без загрузки React. Ответы `/api` остаются в формате JSON.
 
 Сборка создаёт `dist/client` и `dist/server`. Для отдельного сервера задайте [переменные окружения](.env.example), отключите `DEMO` и `DB_SYNC`. Для доставки кодов подтверждения нужен настроенный `/usr/sbin/sendmail`. Для новой пустой базы выполните `npm run db:init` один раз. Затем запустите `npm start` за HTTPS-прокси.
 
